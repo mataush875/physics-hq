@@ -1,0 +1,12 @@
+name = "physics-hq"
+main = "src/index.js"
+compatibility_date = "2026-12-24"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "physics-hq-sync-official"
+database_id = "ae4e4c9b-6948-4a2e-acf9-4139a83acbd5"
