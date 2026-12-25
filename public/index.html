@@ -385,7 +385,29 @@ function refreshLoadedPHQState(){
  else if(currentPage==='data')renderDataPage();
  renderStorageStatus();
 }
-function saveDone(){phqStorage.setItem("phq-done",JSON.stringify(done))}
+function saveDone(){phqStorage.setItem("phq-done",JSON.stringify(done));saveCloudState({done})}
+async function loadCloudState() {
+  try {
+    const res = await fetch("/api/state");
+    if (!res.ok) return null;
+    const data = await res.json();
+    return data.state ?? null;
+  } catch {
+    return null;
+  }
+}
+
+async function saveCloudState(state) {
+  try {
+    await fetch("/api/state", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(state),
+    });
+  } catch {
+    // Keep local save working offline
+  }
+}
 function allLessons(){return Object.entries(lessons).flatMap(([topic,arr])=>arr.map(x=>({topic,id:x[0],name:x[1],desc:x[2]})))}
 function moduleLessons(m){return m.topics.flatMap(t=>(lessons[t]||[[t.split(" ")[0],t,"Specification topic"]]).map(x=>({topic:t,id:x[0],name:x[1],desc:x[2]})))}
 function coursebookRef(id){return id==="2.3.1"?"Textbook §2.2 · OCR spec 2.3.1":id}
